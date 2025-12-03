@@ -24,8 +24,8 @@ function BusinessList({
                 businesses.map((el) => (
                     <div
                         key={el.id}
-                        className={`grid p-3 shadow shadow-blue-100 ${
-                            user?.id === el.owner?.id && "bg-sky-50"
+                        className={`grid p-3 shadow shadow-blue-100 dark:shadow-amber-200 dark:bg-gray-700 ${
+                            user?.id === el.owner?.id && "bg-sky-50 dark:bg-chart-6!"
                         }`}
                     >
                         <div className={"flex columns-2 gap-3"}>

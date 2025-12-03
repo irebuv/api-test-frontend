@@ -22,14 +22,12 @@ export default function MainLayout({ children, className }: AppLayoutProps) {
     // }, [flash]);
     return (
         <>
-            <Theme>
                 <CartProvider>
                     <Header></Header>
                     <div className={className}>
                         <MainContent>{children}</MainContent>
                     </div>
                 </CartProvider>
-            </Theme>
         </>
     );
 }
