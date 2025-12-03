@@ -5,9 +5,12 @@ import Logo from "./Logo";
 import MenuHeader from "./Menu";
 import {Link} from "react-router-dom";
 import {useAuth} from "@/context/AuthContext";
+import { useAppTheme } from '@/theme/ThemeProvider';
+import { Button } from '@/components/ui/button';
 
 function Header() {
     const {user, loading} = useAuth();
+    const {theme, toggleTheme} = useAppTheme();
     //const [scrolled, setScrolled] = useState(false);
     if (loading) return null;
     type NavLinks = {
@@ -51,7 +54,7 @@ function Header() {
             initial={{boxShadow: '0px 0px 0px rgba(0,0,0,0)'}}
             //animate={{boxShadow: scrolled ? '0px 4px 6px rgba(0,0,0,0.1)' : '0px 0px 0px rgba(0,0,0,0)'}}
             transition={{duration: 0.3}}
-            className="sticky top-0 left-0 z-40 w-full bg-white p-2"
+            className="sticky top-0 left-0 z-40 w-full bg-background p-2"
         >
             <div className="grid grid-cols-(--grid-collumns-5-1auto) items-center gap-4 px-7">
                 <Logo className={'-mt-2'}/>
@@ -60,7 +63,14 @@ function Header() {
                     <Input className={'h-7'}/>
                 </div>
                 <div className="justify-self-end">
-                    а
+                    <Button
+                        variant='ghost'
+                        onClick={toggleTheme}
+                        className='cursor-pointer'
+
+                    >
+                        {theme === "light" ? "🌞 Light" : "🌙 Dark"}
+                    </Button>
                 </div>
                 {user ? (
                     <MenuHeader linksNav={linksNav2} hasLogout={true} title={user.name}/>

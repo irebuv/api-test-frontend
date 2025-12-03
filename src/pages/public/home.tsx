@@ -4,18 +4,16 @@ import { Flex, Text } from "@radix-ui/themes";
 import { BusinessResponse } from "@/types/businesses";
 import Modal from "@/components/ui/custom/simple-modal";
 import { Suspense, useRef, useState } from "react";
-import { Input } from "@/components/ui/input";
 import { Tooltip } from "@/components/ui/custom/tooltip";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useClickOutside } from "@/hooks/useClickOutside";
-import { CartProvider } from "@/cart/context";
 import { CartBadge } from "@/cart/components/CartBadge";
 import { AddToCartButton } from "@/cart/components/AddToCartButton";
 import { CartList } from "@/cart/components/CartList";
-import WhackAMole from "@/games/WhackAMole";
 import GamesController from "@/games/GamesController";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 //
 // const breadcrumbs: BreadcrumbItem[] = [
